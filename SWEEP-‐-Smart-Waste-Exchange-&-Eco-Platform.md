@@ -17,6 +17,178 @@ Audio Style: Minimal — short confirmation chimes for actions like "pickup conf
 
 
 ## 4. User Interface
+## 5. Usage
+
+This section explains the system workflow, user actions, system responses, and required resources.
+
+### User Registration Flow
+
+**Steps:**
+
+1. User opens Signup page
+2. User enters:
+   - Full name
+   - Email
+   - Password
+   - Phone number
+3. User clicks Register
+4. System validates input fields
+
+**Rules:**
+
+- Email must be unique
+- Password should satisfy security requirements
+- Required fields cannot remain empty
+
+**System Events:**
+
+- Store user information in database
+- Generate user account
+- Redirect user to dashboard
+
+**Visual Requirements:**
+
+- Registration form
+- Success popup message
+- Error message display
+
+**Audio Requirements:**
+
+- Success notification sound
+- Error alert sound
+
+---
+
+### User Login Flow
+
+**Steps:**
+
+1. User opens Login page
+2. User enters email and password
+3. User clicks Login
+
+**Rules:**
+
+- Credentials must match database records
+- Empty fields are not accepted
+
+**System Events:**
+
+- Verify credentials
+- Load user profile
+- Open dashboard
+
+**Visual Requirements:**
+
+- Loading animation
+- Login success message
+- Error popup
+
+**Audio Requirements:**
+
+- Login success sound
+- Error notification sound
+
+---
+
+### Waste Reporting Flow
+
+**Steps:**
+
+1. User selects Report Waste
+2. User enters:
+   - Waste category
+   - Location
+   - Description
+   - Upload image
+3. User clicks Submit
+
+**Rules:**
+
+- Required fields must be completed
+- Uploaded file must be an image
+
+**System Events:**
+
+- Store report information
+- Notify administrator
+- Generate request ID
+
+**Visual Requirements:**
+
+- Upload button
+- Location selection interface
+- Confirmation popup
+
+**Audio Requirements:**
+
+- Submission confirmation sound
+
+---
+
+### Request Tracking Flow
+
+**Steps:**
+
+1. User selects Track Request
+2. System retrieves request details
+3. Displays current status:
+   - Pending
+   - Processing
+   - Completed
+
+**Visual Requirements:**
+
+- Progress bar
+- Status icons
+
+---
+
+### Logout Flow
+
+**Steps:**
+
+1. User clicks Logout
+2. System ends session
+3. User returns to homepage
+
+---
+
+## 6. Assets
+
+### Images
+
+- Project logo
+- Homepage banner
+- Dashboard background image
+- User profile icon
+- Waste category icons
+- Notification icons
+- Admin dashboard icons
+
+### Sounds
+
+- Button click sound
+- Login success sound
+- Registration success sound
+- Error alert sound
+- Notification sound
+- Submission sound
+
+### UI Assets
+
+- Navigation bar
+- Dashboard layout
+- Buttons
+- Forms
+- Progress indicators
+
+### Other Resources
+
+- Charts and graphs
+- Maps integration assets
+- Fonts
+- Color palettes
 
 ## 5. Usage
 
