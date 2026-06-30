@@ -3,6 +3,16 @@ Welcome to the SWEEP wiki!
 
 ## 1. Team and Title Details
 
+**Team Members:**
+| Name | Roll |
+|------|------|
+| Lamia Tabassum Disha (LT) | 383 |
+| Zakia Sultana Mahima (ZS) | 382 |
+| Abid Hasan Plabon (AH) | 369 |
+| Md. Safiur Khan Siam (MS)| 356 |
+| Yeaseen Arafat Hridit (YA) | 361 |
+| Anabil Chakma (AC) | 378 |
+
 ## 2. Project Overview
 Sweep is a web and mobile marketplace that connects three groups: households who want to sell their recyclable waste, collectors who pick up and aggregate that waste, and recycling companies who buy it in bulk. A household lists waste by category and photo, a collector accepts the pickup and aggregates it with other collections, and a recycling company browses or bids on the listed material and pays through the platform.
 
@@ -189,7 +199,5 @@ This section explains the system workflow, user actions, system responses, and r
 - Maps integration assets
 - Fonts
 - Color palettes
-
-## 5. Usage
 
 ## 6. Assets
