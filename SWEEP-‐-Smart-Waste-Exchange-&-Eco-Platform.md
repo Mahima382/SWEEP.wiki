@@ -1,4 +1,4 @@
-
+![alt](url)
 Welcome to the SWEEP wiki!
 
 
@@ -34,6 +34,8 @@ Audio Style: Minimal — short confirmation chimes for actions like "pickup conf
 | **Login / Register** | Role selector with 3 large icon cards (Household, Collector, Company); green "Continue" button; form fields with inline validation in red | Soft tap sound on button press |
 | **Household Home** | Card-based dashboard: wallet balance at top, "Create Listing" floating action button, recent listings below | None |
 | **Create Listing** | Category picker as a horizontal scroll of icon chips; photo upload grid (max 5); price field auto-suggests a range in grey text | Camera shutter sound on photo capture |
+<img width="1024" height="1457" alt="B4C61895-55F5-4C31-ABD8-C0FC708D3977" src="https://github.com/user-attachments/assets/5d2870c1-09d8-4763-a427-d7c13e369b7a" />
+
 | **Schedule Pickup** | Calendar date picker + time slot list; selected slot highlighted in green | Soft confirmation chime on booking |
 | **Collector Pickup Queue** | List of pickup cards with distance, waste category icon, and Accept/Decline buttons in green/red | Notification ping on new request |
 | **Route Map** | Full-screen map with numbered pins for each stop in optimised order; bottom sheet shows next stop details | Turn-by-turn voice prompts (optional) |
