@@ -1,3 +1,4 @@
+
 Welcome to the SWEEP wiki!
 
 
@@ -43,6 +44,10 @@ Audio Style: Minimal — short confirmation chimes for actions like "pickup conf
 | **Rating & Review** | 5-star tap selector; optional comment box; "Submit" button disabled until a star rating is chosen | Star "pop" sound per tap |
 
 ---
+
+<img width="1024" height="1536" alt="login reg draft" src="https://github.com/user-attachments/assets/5a894109-32ba-482f-be0e-369453104128" />
+
+
 ## 5. Usage
 
 This section explains the system workflow, user actions, system responses, and required resources.
