@@ -27,6 +27,22 @@ Audio Style: Minimal — short confirmation chimes for actions like "pickup conf
 
 
 ## 4. User Interface
+
+| Screen | Visual Details | Sound |
+|--------|----------------|-------|
+| **Login / Register** | Role selector with 3 large icon cards (Household, Collector, Company); green "Continue" button; form fields with inline validation in red | Soft tap sound on button press |
+| **Household Home** | Card-based dashboard: wallet balance at top, "Create Listing" floating action button, recent listings below | None |
+| **Create Listing** | Category picker as a horizontal scroll of icon chips; photo upload grid (max 5); price field auto-suggests a range in grey text | Camera shutter sound on photo capture |
+| **Schedule Pickup** | Calendar date picker + time slot list; selected slot highlighted in green | Soft confirmation chime on booking |
+| **Collector Pickup Queue** | List of pickup cards with distance, waste category icon, and Accept/Decline buttons in green/red | Notification ping on new request |
+| **Route Map** | Full-screen map with numbered pins for each stop in optimised order; bottom sheet shows next stop details | Turn-by-turn voice prompts (optional) |
+| **Marketplace Browse (Company)** | Grid of listing cards with thumbnail, category tag, weight, and price; filter bar pinned to top | None |
+| **Bid / Checkout** | Current highest bid shown large; bid input field; countdown timer in red when < 5 minutes remain | Tick sound per second in final countdown |
+| **Transaction Tracking** | Status stepper (Confirmed → Picked Up → In Transit → Delivered); live map if in transit | Chime on each status change |
+| **Wallet** | Large balance display; ledger list below with green (+) and red (–) entries | None |
+| **Rating & Review** | 5-star tap selector; optional comment box; "Submit" button disabled until a star rating is chosen | Star "pop" sound per tap |
+
+---
 ## 5. Usage
 
 This section explains the system workflow, user actions, system responses, and required resources.
@@ -200,4 +216,3 @@ This section explains the system workflow, user actions, system responses, and r
 - Fonts
 - Color palettes
 
-## 6. Assets
