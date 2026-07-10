@@ -8,9 +8,9 @@
 *<h2>Team Members:</h2>*
 | Name | Roll |
 |------|------|
-| Lamia Tabassum Disha (LT) | 383 |
-| Zakia Sultana Mahima (ZS) | 382 |
-| Abid Hasan Plabon (AH) | 369 |
 | Md. Safiur Khan Siam (MS)| 356 |
 | Yeaseen Arafat Hridit (YA) | 361 |
+| Abid Hasan Plabon (AH) | 369 |
 | Anabil Chakma (AC) | 378 |
+| Zakia Sultana Mahima (ZS) | 382 |
+| Lamia Tabassum Disha (LT) | 383 |
