@@ -3,8 +3,6 @@
 **Date:** 23 June 2026  
 **Time:** 10:00 AM  
 **Location:** Online  
-**Chair Person:** Lamia Tabassum Disha (LT)  
-**Note taker:** Zakia Sultana Mahima (ZS)  
 
 ---
 
