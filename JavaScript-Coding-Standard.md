@@ -1,12 +1,9 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>JavaScript Coding Standard</h1>
-<blockquote>
-<p><strong>Project:</strong> SWEEP — Smart Waste Exchange &amp; Eco Platform
-<strong>Stack:</strong> React 18 (Frontend) · Express.js (Backend)
-<strong>Linter:</strong> ESLint with Airbnb Config
-<strong>Group:</strong> 2 · 51th Batch, CSE, Jahangirnagar University</p>
-</blockquote>
+
+Prepared By: Lamia Tabassum Disha, Md. Safiur Khan Siam, Anabil Chakma 
+
 <hr>
 <h2>Table of Contents</h2>
 <ol>
