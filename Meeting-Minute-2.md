@@ -2,8 +2,8 @@
 
 **Date:** 4 July 2026  
 **Location:** Online  
-**Attendees:** Mahima (ZS), Disha (LT), Plabon (AP), Siam (MS), Hridit (YA), Anabil (AC)
-**Chair:** ZS
+**Attendees:** Mahima (ZS), Disha (LT), Plabon (AP), Siam (MS), Hridit (YA), Anabil (AC)  
+**Chair:** ZS  
 **Notetaker:** LT  
 **Start Time:** 10:00 PM  
 **End Time:** 10:30 PM
