@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>JavaScript Coding Standard</h1>
 
-Prepared By: Lamia Tabassum Disha, Md. Safiur Khan Siam, Anabil Chakma 
+Prepared By: Lamia Tabassum Disha, Md. Shafiur Khan Siam, Anabil Chakma 
 
 <hr>
 <h2>Table of Contents</h2>
