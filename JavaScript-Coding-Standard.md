@@ -4,21 +4,6 @@
 
 Prepared By: Lamia Tabassum Disha, Md. Shafiur Khan Siam, Anabil Chakma 
 
-## Table of Contents
-
-1. [[Naming Conventions](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#1-naming-conventions)](#1-naming-conventions)
-2. [[Layout Conventions](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#2-layout-conventions)](#2-layout-conventions)
-3. [[React-Specific Rules](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#3-react-specific-rules)](#3-react-specific-rules)
-4. [[Express-Specific Rules](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#4-express-specific-rules)](#4-express-specific-rules)
-5. [[Member Order](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#5-member-order)](#5-member-order)
-6. [[Comments](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#6-comments)](#6-comments)
-7. [[File and Folder Naming](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#7-file-and-folder-naming)](#7-file-and-folder-naming)
-8. [[Comparison of Coding Standards](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#8-comparison-of-coding-standards)](#8-comparison-of-coding-standards)
-9. [[Why ESLint with Airbnb Config](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#9-why-eslint-with-airbnb-config)](#9-why-eslint-with-airbnb-config)
-10. [[ESLint Integration Steps](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#10-eslint-integration-steps)](#10-eslint-integration-steps)
-11. [[References](https://claude.ai/chat/8d3fd6ba-f55f-48ec-9f91-c6657b619aec#11-references)](#11-references)
-
----
 
 ## 1. Naming Conventions
 
