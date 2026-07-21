@@ -615,13 +615,17 @@ sweep/
 
 ## 8. Comparison of Coding Standards
 
-| Standard | Description | Strengths | Limitations |
-| -------- | ----------- | --------- | ----------- |
-| **Google JS Style Guide** | Comprehensive guide for large-scale JavaScript applications | Well-documented; covers naming, formatting & structure; enterprise-ready | Guidelines only; not auto-enforced; needs extra ESLint config |
-| **Airbnb JS Style Guide** | Popular community guide based on ES6+ best practices | Excellent JSX/React support; easy ESLint integration; large community | Many rules; can be strict for small projects |
-| **StandardJS** | Zero-config minimalistic standard | No setup needed; easy to adopt; good for rapid development | Cannot customise rules; lacks React specifics |
-| **ESLint** ✓ | Highly configurable linter with a plugin ecosystem | Fully customisable; React + Express plugins; auto-fix; real-time IDE feedback | Initial config takes some effort |
+# Comparison of Coding Standards
 
+| Standard / Tool | Description | Strengths | Limitations |
+|---|---|---|---|
+| **Google JavaScript Style Guide** | A comprehensive JavaScript coding style guide developed by Google for large-scale applications. | Well documented; covers naming conventions, formatting, and code structure; suitable for enterprise-level projects. | Mainly provides guidelines; requires additional tools like ESLint for automatic enforcement; less focused on React-specific development. |
+| **Airbnb JavaScript Style Guide* ** | A widely adopted JavaScript style guide based on modern ES6+ best practices with strong support for React and JSX development. | Excellent React support; integrates well with ESLint; large community adoption; improves code consistency and maintainability. | Contains many strict rules; may require customization for small projects or beginners. |
+| **StandardJS** | A minimalistic JavaScript style guide that provides a zero-configuration approach for maintaining consistent code style. | No complex setup required; easy to adopt; reduces configuration overhead; suitable for rapid development. | Limited customization; lacks advanced React-specific rules compared to Airbnb. |
+| **Mozilla JavaScript Style Guide** | A coding style guide used by Mozilla for maintaining JavaScript code quality and consistency. | Well structured; focuses on readability, maintainability, and good programming practices. | Less commonly used in modern React development; requires additional tools for enforcement. |
+| **Microsoft TypeScript Coding Guidelines** | A set of coding conventions and best practices for TypeScript-based applications. | Strong support for large-scale applications; improves type safety and maintainability. | Mainly applicable to TypeScript projects, not pure JavaScript projects. |
+| **OWASP Secure Coding Practices** | A security-focused guideline that helps developers write secure and reliable applications. | Improves application security; reduces vulnerabilities; useful for web applications. | Focuses on security rather than formatting or code style consistency. |
+| **ESLint (Tool)** | A configurable static code analysis tool used to detect errors and enforce coding rules from standards like Airbnb or Google. | Highly customizable; supports React and Express plugins; provides auto-fix; integrates with IDEs. | Requires initial configuration; effectiveness depends on selected rules and plugins. |
 ---
 
 ## 9. Why ESLint with Airbnb Config
