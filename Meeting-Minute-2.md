@@ -14,7 +14,8 @@
 
 ## Coding Standards
 
-The team agreed to follow coding standards appropriate for our project studying different references like Airbnb JavaScript Style Guide, ESLint & others 
+The team agreed to follow coding standards appropriate for our project studying different references like Airbnb JavaScript Style Guide, ESLint 
+selected : ESLint 
 
 
 ---
