@@ -650,15 +650,15 @@ Catches violations before they reach production — including missing PropTypes,
 ### Step 1 — Install ESLint and Plugins
 
 ```bash
-npm install --save-dev eslint \
-  eslint-config-airbnb \
-  eslint-plugin-react \
-  eslint-plugin-react-hooks \
-  eslint-plugin-import \
-  eslint-plugin-jsx-a11y \
-  eslint-plugin-jsdoc \
-  eslint-plugin-sort-class-members \
-  eslint-plugin-check-file
+npm install --save-dev eslint `
+eslint-config-airbnb `
+eslint-plugin-react `
+eslint-plugin-react-hooks `
+eslint-plugin-import `
+eslint-plugin-jsx-a11y `
+eslint-plugin-jsdoc `
+eslint-plugin-sort-class-members `
+eslint-plugin-check-file
 ```
 
 ### Step 2 — Create Configuration File (`.eslintrc.json`)
