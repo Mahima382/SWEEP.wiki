@@ -1,3 +1,4 @@
+### Prepared by: Zakia Sultana Mahima (382)
 # MVC Architecture for SWEEP (Smart Waste Exchange & Eco Partnership Platform)
 
 # 1. Introduction
