@@ -131,7 +131,7 @@ flowchart LR
 <img width="298" height="772" alt="image" src="https://github.com/user-attachments/assets/649e0cea-7af5-4a11-8dfc-86d6a4bf09bb" />
 --- 
 
-# 7. Project Structure
+# 7. Setting up Project Structure
 
 ```text
 SWEEP/
