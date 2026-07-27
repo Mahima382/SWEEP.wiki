@@ -90,7 +90,7 @@ The **Controller** connects the View and Model.
 <img width="975" height="470" alt="image" src="https://github.com/user-attachments/assets/218aaad8-8ab1-499c-a3e4-adb744ce4451" />
 
 # 5. How MVC works 👍 
-# 5.1. General MVC Request Flow
+## 5.1. General MVC Request Flow
 
 ```mermaid
 flowchart LR
@@ -107,7 +107,7 @@ flowchart LR
 <img width="975" height="450" alt="image" src="https://github.com/user-attachments/assets/7f3d3a02-fa2a-481a-9297-90f6b79663d8" />
 
 ---
-# 5.2.Example: Waste Listing Request Flow in SWEEP
+## 5.2.Example: Waste Listing Request Flow in SWEEP
 
 ```mermaid
 flowchart LR
