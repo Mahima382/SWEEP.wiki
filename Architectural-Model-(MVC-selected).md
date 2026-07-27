@@ -1,6 +1,6 @@
 # MVC Architecture for SWEEP (Smart Waste Exchange & Eco Partnership Platform)
 
-## 1. Introduction
+# 1. Introduction
 
 The **Model–View–Controller (MVC)** architectural pattern has been selected for the **SWEEP (Smart Waste Exchange & Eco Partnership Platform)**. MVC separates the application into independent components, making the system easier to develop, maintain, test, and extend.
 
