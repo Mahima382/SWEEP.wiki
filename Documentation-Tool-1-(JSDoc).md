@@ -13,32 +13,6 @@ JSDoc was selected after evaluating several documentation tools because it is sp
 
 The tool automatically converts documentation comments into a structured website, reducing manual documentation effort while ensuring that the documentation remains synchronized with the source code.
 
-JSDoc supports documentation for:
-
-- JavaScript functions
-- Classes
-- Modules
-- React components
-- Express controllers
-- Middleware
-- Utility functions
-- Configuration files
-
----
-
-# 3. Advantages of JSDoc
-
-- Native support for JavaScript applications.
-- Fully compatible with React, Node.js, and Express.
-- Automatically generates professional HTML documentation.
-- Documents functions, classes, objects, modules, and parameters.
-- Supports reusable documentation tags such as `@param`, `@returns`, `@throws`, `@author`, and `@example`.
-- Easy installation through Node Package Manager (npm).
-- Reduces manual documentation effort.
-- Helps maintain consistency between documentation and source code.
-- Can be integrated into Continuous Integration and Continuous Deployment (CI/CD) workflows.
-
----
 
 # 4. Prerequisites
 
@@ -240,20 +214,6 @@ function calculateCommission(amount) {
 }
 ```
 
-### Commonly Used Tags
-
-| Tag | Description |
-|------|-------------|
-| `@param` | Describes function parameters |
-| `@returns` | Describes the return value |
-| `@throws` | Documents possible exceptions |
-| `@example` | Provides example usage |
-| `@author` | Specifies the developer |
-| `@module` | Documents a module |
-| `@typedef` | Defines custom data types |
-
-These tags improve documentation quality and make the generated documentation more informative.
-
 ---
 
 ## Step 8 – Generate Documentation
@@ -262,6 +222,17 @@ Execute:
 
 ```bash
 npx jsdoc -r frontend backend -d docs
+```
+
+or if you include 
+
+```bash
+"docs": "jsdoc -c jsdoc.json"
+```
+then you can just run 
+
+```bash
+npm run docs
 ```
 
 ### Purpose
@@ -317,19 +288,10 @@ Open the following file in any web browser:
 ```text
 docs/index.html
 ```
-
-### Purpose
-
-The generated website provides a structured and searchable view of the project's source code documentation, including:
-
-- Modules
-- Classes
-- Functions
-- Parameters
-- Return values
-- Descriptions
-
-Developers can use this website as a reference while developing, maintaining, or extending the application.
+or 
+```text
+start docs/index.html
+```
 
 ---
 
@@ -342,6 +304,10 @@ Whenever new JavaScript code is added or existing code is modified:
 
 ```bash
 npx jsdoc -r frontend backend -d docs
+```
+or 
+```bash
+npm run docs
 ```
 
 Keeping documentation synchronized with the source code ensures that it remains accurate and useful throughout the software development lifecycle.
