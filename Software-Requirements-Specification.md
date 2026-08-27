@@ -688,12 +688,7 @@ Poor decisions may reduce trust and platform reliability.
 
 # 3.1 Functional Requirements
 
-Functional requirements define the capabilities and behaviors that the SWEEP platform must provide to satisfy user and business needs.
-
----
-# Chapter 3: Requirements
-
-## 3.1 Functional Requirements
+Functional requirements define the capabilities and behaviors that the SWEEP platform must provide to satisfy user and business needs. 
 
 ---
 
@@ -701,7 +696,6 @@ Functional requirements define the capabilities and behaviors that the SWEEP pla
 
 **Covers:** Multi-role account creation for Household users, Local Collectors, Global Collectors, and Recycling Companies.
 
----
 
 ## FR-1.1 Household Registration
 
