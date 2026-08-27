@@ -691,1924 +691,935 @@ Poor decisions may reduce trust and platform reliability.
 Functional requirements define the capabilities and behaviors that the SWEEP platform must provide to satisfy user and business needs.
 
 ---
+# Chapter 3: Requirements
 
-# 3.1.1 FR-01 — Authentication
-
-**Description:**  
-Covers user registration, login, password reset, and admin management of subscription plans.
+## 3.1 Functional Requirements
 
 ---
 
-# FR-1.1 User Registration (Multi-Role)
+# 3.1.1: FR-01 — Registration
 
-## User Story
+**Covers:** Multi-role account creation for Household users, Local Collectors, Global Collectors, and Recycling Companies.
 
-> "As a new user, I want to register as a Household, Collector, or Recycling Company, so that I can access role-specific features of the platform."
+---
 
-## Details
+## FR-1.1 Household Registration
 
-- A single sign-up form allows users to select their role during registration.
-- The registration form captures:
-  - Name
+### User Story
+
+> As a new household user, I want to register an account with my personal and address details, so that I can request waste pickups and sell recyclable materials.
+
+### Details
+
+- Required fields:
+  - Full name
+  - Phone number
+  - Email address
+  - NID number
+  - Home address with map pin for pickup location
+  - Password
+- A verification link is sent to the registered email upon successful submission.
+- **Business rule:** One account per verified NID number and per verified phone number.
+- **Business rule:** If an NID or email belongs to a previously suspended or banned account, registration is permanently blocked for that NID and email.
+- **Validation:**
+  - Email must be in a valid format.
+  - Phone must match Bangladesh format (`+880`).
+  - Password must contain at least 8 characters, 1 number, and 1 symbol.
+  - NID must contain 10 or 17 digits.
+- The pickup address is pinned on a map and saved as the default pickup location.
+
+### Acceptance Criteria
+
+- Given a new user submits valid details, then an unverified account is created and a verification link is sent.
+- Given a phone or NID is already registered, then registration is blocked with a clear message.
+- Given a suspended NID or email, then registration is permanently blocked.
+- Given an invalid email or weak password, then field-level errors are shown and submission is prevented.
+
+### Failure Cases & Edge Cases
+
+- Duplicate NID or phone: blocked with **"Account already exists"** message.
+- Suspended NID or email: blocked with **"This identity is not eligible for registration"** message.
+- Network failure during submission: user is prompted to retry.
+- Map pin outside service coverage area: a warning is shown that no collectors are currently available in that area.
+
+---
+
+## FR-1.2 Local Collector Registration
+
+### User Story
+
+> As a new local collector, I want to register with my identity and vehicle documents, so that I can accept household waste pickup requests in my area.
+
+### Details
+
+- Required fields:
+  - Full name
   - Phone number
   - Email
+  - NID number
+  - Service area/zone selection
   - Password
-  - User role
+- Optional but recommended: profile photo.
+- Local collectors collect waste directly from households, categorize it, and hold it until a global collector picks it up.
+- Account status is set to **Pending KYC** after submission.
+- The collector cannot accept pickups until admin approval.
+- **Business rule:** NID and email must not belong to any previously suspended or banned account.
+- **Validation:** Same rules as household registration.
 
-- A verification link is sent through email or SMS after submission.
+### Acceptance Criteria
 
-### Business Rules
+- Given valid details are submitted, then a Pending KYC account is created and the collector is notified to await approval.
+- Given a duplicate NID or suspended identity, then registration is blocked.
+- Given admin approves the KYC, then the collector gains access to the pickup request system.
+- Given admin rejects the KYC, then the collector is notified with a reason and may resubmit.
 
-- Only one account is allowed per verified phone number.
-- Company accounts require a trade license number.
-- Collector accounts are automatically flagged for KYC review.
+### Failure Cases & Edge Cases
 
-### Validation Rules
-
-- Email must follow a valid email format.
-- Phone number must match Bangladesh format (+880).
-- Password requirements:
-  - Minimum 8 characters.
-  - Must contain at least one number.
-  - Must contain at least one symbol.
-
----
-
-## Acceptance Criteria
-
-- Given a new user on the sign-up screen, when valid details with a selected role are submitted, then an unverified account is created and a verification link is sent.
-
-- Given an already registered phone number, when registration is attempted, then registration is blocked with an appropriate message.
-
-- Given an invalid email or weak password, when submitted, then field-level validation errors appear and registration is prevented.
+- Blurry or unreadable document: admin rejects with reason; resubmission is allowed.
+- Collector tries to accept pickups before KYC approval: action is blocked with a **"Pending Approval"** message.
 
 ---
 
-## Failure Cases & Edge Cases
+## FR-1.3 Global Collector Registration
 
-| Case | Expected Behavior |
-|------|------------------|
-| Duplicate phone or email | Registration is blocked with "Account already exists" message. |
-| Weak password | Inline password strength guidance is displayed. |
-| Network failure during submission | User is prompted to retry. |
+### User Story
 
----
+> As a new global collector (truck driver), I want to register with my driving licence and vehicle details, so that I can collect bulk waste from local collectors and deliver it to recycling companies.
 
-# FR-1.2 Login (Email / Phone + Password)
+### Details
 
-## User Story
-
-> "As a registered user, I want to log in with my phone or email and password, so that I can securely access my account."
-
----
-
-## Details
-
-- Users can log in using either:
-  - Email address
+- Required fields:
+  - Full name
   - Phone number
+  - Email
+  - NID number
+  - Driving licence number
+  - Vehicle registration number
+  - Vehicle type
+  - Vehicle capacity (kg)
+  - Service regions
+  - Password
+- Global collectors pick up large, aggregated bulk lots from local collectors and transport them to recycling companies.
+- Account status is **Pending KYC** until admin approval.
+- **Business rule:** NID, driving licence, and email must not belong to any previously suspended or banned account.
+- **Validation:**
+  - Driving licence format is validated.
+  - Vehicle capacity must be a positive number.
 
-- A "Remember me" option keeps the session active.
+### Acceptance Criteria
 
-- Repeated failed login attempts trigger account lockout.
+- Given valid details, then a Pending KYC account is created.
+- Given admin approves, then the global collector can view and accept bulk lot pickup requests from local collectors.
+- Given admin rejects, then the global collector is notified with a reason and may resubmit corrected documents.
 
-### Business Rules
+### Failure Cases & Edge Cases
 
-- Unverified accounts cannot log in.
-- Suspended accounts are blocked and shown a support message.
-
-### Validation Rules
-
-- All login fields are mandatory.
-- Leading and trailing whitespace is removed from identifiers.
-
----
-
-## Acceptance Criteria
-
-- Given valid credentials, when login succeeds, then the user is redirected to their role-based dashboard.
-
-- Given five consecutive failed login attempts, when another attempt is made, then the account is temporarily locked.
-
-- Given an unverified account, when login is attempted, then the user is requested to verify their account first.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Incorrect credentials | Display generic "Invalid credentials" message. |
-| Five failed attempts | Apply a 15-minute account lockout. |
+- Duplicate driving licence: registration is blocked.
+- Vehicle capacity entered as zero or negative: validation error is shown.
 
 ---
 
-# FR-1.3 Password Reset
+## FR-1.4 Recycling Company Registration
 
-## User Story
+### User Story
 
-> "As a user, I want to reset a forgotten password, so that I can regain access securely."
+> As a recycling company representative, I want to register a company account, so that I can subscribe to a plan, browse waste lots, and place purchase orders.
 
----
+### Details
 
-## Details
-
-- Password reset can be requested using:
+- Required fields:
+  - Company name
+  - Trade licence number
+  - Contact person name
   - Phone number
-  - Email address
+  - Email
+  - Company address
+  - Waste categories handled (e.g., Plastic, Metal, E-waste)
+  - Password
+- Company account is **Pending KYC** until admin verifies the trade licence.
+- After KYC approval, the company must purchase a subscription plan before accessing the marketplace newsfeed and placing orders.
+- **Business rule:** Trade licence number and email must be unique and must not belong to a suspended entity.
 
-- A secure verification link is sent to complete the reset process.
+### Acceptance Criteria
 
-- User creates a new password after verification.
+- Given valid registration details, then a Pending KYC account is created.
+- Given admin approves the trade licence, then the company is prompted to select a subscription plan.
+- Given the subscription is purchased, then the company gains access to the newsfeed and dashboard.
+- Given a duplicate trade licence, then registration is blocked.
 
-### Business Rules
+### Failure Cases & Edge Cases
 
-- Completing password reset invalidates all active sessions.
-
-### Validation Rules
-
-- New password:
-  - Must satisfy password strength requirements.
-  - Must be different from the previous password.
-
----
-
-## Acceptance Criteria
-
-- Given a valid password reset request, when the user verifies identity and sets a new password, then:
-  - The user can log in with the new password.
-  - All previous sessions are revoked.
-
-- Given an expired reset link, when opened, then the user is asked to restart the reset process.
+- Company tries to access the marketplace before subscribing: redirected to the subscription selection screen.
+- Trade licence expired: admin may flag for follow-up but registration proceeds; access is reviewed periodically.
 
 ---
 
-## Failure Cases & Edge Cases
+# 3.1.2: FR-02 — Login
 
-| Case | Expected Behavior |
-|------|------------------|
-| Unknown account | Show neutral message without revealing account existence. |
-| Expired reset link | User must request a new reset link. |
+**Covers:** Secure authentication for all user roles.
 
----
+### User Story
 
-# FR-1.4 Subscription Management (Admin)
+> As a registered user, I want to log in with my phone number or email and password, so that I can securely access my role-specific dashboard.
 
-## User Story
+### Details
 
-> "As an admin, I want to manage subscription plans, so that company billing reflects current offerings."
+- Login identifier: phone number or email address.
+- Upon successful login, the system routes the user to their role-specific dashboard:
+  - Household
+  - Local Collector
+  - Global Collector
+  - Company
+- **Remember me** option keeps the session active for 30 days.
+- **Business rule:** Unverified accounts cannot log in; a prompt to verify is shown.
+- **Business rule:** Suspended or banned accounts are blocked at login with a support contact message.
+- **Security rule:** After 5 consecutive failed login attempts, the account is temporarily locked for 15 minutes.
+- All sessions are invalidated on password reset or account suspension.
 
----
+### Acceptance Criteria
 
-## Details
+- Given valid credentials, then the user is routed to their role-based dashboard.
+- Given 5 consecutive failed attempts, then the account is temporarily locked for 15 minutes.
+- Given an unverified account, then the user is prompted to complete email verification.
+- Given a suspended account, then login is blocked and a support message is shown.
 
-Admins can:
+### Failure Cases & Edge Cases
 
-- Create subscription plans.
-- Edit subscription plans.
-- Update subscription prices.
-- View subscriber status.
-- Extend or modify subscriber access.
-
-### Business Rules
-
-- Price changes apply only during the next renewal cycle.
-- Existing subscribers are not affected during an active billing cycle.
-
-### Validation Rules
-
-- Subscription price must be greater than or equal to 0.
-- Subscription plan names must be unique.
+- Wrong credentials: a generic **"Invalid credentials"** message is shown.
+- Account locked: countdown timer is shown; user may request an unlock email.
+- Pending KYC collector tries to log in: login succeeds but access to pickup functions is restricted until KYC is approved.
 
 ---
 
-## Acceptance Criteria
+# 3.1.3: FR-03 — Household Waste Listing
 
-- Given a price update, when saved, then the updated price applies to future renewals.
+**Covers:** Waste categorization, listing creation, photo upload, and pickup scheduling by household users.
 
-- Given a subscription plan currently in use, when deletion is attempted, then the plan is archived instead of permanently deleted.
+### User Story
 
----
+> As a household user, I want to create a waste listing with category, weight, photos, and a preferred pickup time, so that a local collector can come and collect it.
 
-## Failure Cases & Edge Cases
+### Details
 
-| Case | Expected Behavior |
-|------|------------------|
-| Deleting active subscription plan | System archives the plan instead of deleting it. |
+- Waste categories:
+  - Plastic
+  - Paper
+  - Metal
+  - Glass
+  - E-waste
+  - Organic
+  - Textile
+  - Mixed
+- Sub-categories are available where relevant (e.g., PET vs. HDPE for plastic).
+- Household enters estimated weight or quantity and expected price per kg.
+- The system displays a suggested price range based on the selected category and region.
+- Up to 5 photos can be attached.
+- Maximum photo size: 5 MB each.
+- Supported formats:
+  - JPEG
+  - PNG
+  - WebP
+- Pickup location defaults to the saved home address.
+- Household may select an alternate saved address.
+- Household selects an available pickup date and time window.
+- Once submitted, the listing enters the system and a nearby local collector receives a notification.
+- Listing status:
+  - Pending
+  - Accepted
+  - Collected
+  - Cancelled
+- Cancellation is free up to 2 hours before the scheduled pickup time.
+- Late cancellations are flagged.
+- **Business rule:** At least one photo and one category are required.
+- **Business rule:** Price set far above the suggested range triggers a soft warning but does not block submission.
 
+### Acceptance Criteria
 
-# 3.1.2 FR-02 — Access Management
+- Given valid listing details and at least one photo, then the listing is created and a nearby local collector is notified.
+- Given a missing photo or category, then submission is blocked with field-level errors.
+- Given a household cancels within the free window, then the listing is cancelled without penalty.
+- Given a household cancels after the free window, then a late-cancel flag is recorded on the account.
+- Given a collector accepts the listing, then the household receives a confirmation notification with the collector's details.
 
-**Description:**  
-Covers administrator-side user management, fraud detection, pricing controls, and audit logging.
+### Failure Cases & Edge Cases
 
----
-
-# FR-2.1 User Management
-
-## User Story
-
-> "As an admin, I want to manage users, so that I can keep the platform safe and compliant."
-
----
-
-## Details
-
-Administrators can:
-
-- Search user accounts.
-- View user profiles.
-- Suspend user accounts.
-- Ban user accounts.
-- Reinstate user accounts.
-- Approve pending KYC submissions.
-- View user activity logs.
-
-### Business Rules
-
-- Every administrator action must be recorded in the audit log.
-- Banned users cannot log in immediately after the action.
-- Suspension and ban actions require a mandatory reason.
-
-### Validation Rules
-
-- A reason must be provided before performing suspend or ban actions.
-
----
-
-## Acceptance Criteria
-
-- Given a flagged user, when the administrator suspends the user with a valid reason, then:
-  - The user cannot log in.
-  - The action is recorded in the audit log.
-
-- Given a pending KYC submission, when the administrator approves it, then:
-  - The user receives permissions associated with their role.
+- Oversized photo: the system attempts compression; if still too large, the file is rejected with guidance.
+- No local collector available in the area: the household is notified and the listing remains open for 24 hours before auto-expiry.
+- Household submits duplicate listing for the same address and same day: a confirmation prompt is shown before submission.
+- E-waste category selected: listing is routed only to collectors certified for e-waste handling.
 
 ---
 
-## Failure Cases & Edge Cases
+# 3.1.4: FR-04 — Household Wallet
 
-| Case | Expected Behavior |
-|------|------------------|
-| Attempt to modify protected administrator account | Action is blocked by the system. |
-| Suspend or ban without reason | Operation is rejected until a reason is provided. |
+**Covers:** The household user's digital wallet, earnings tracking, transaction history, and withdrawal to mobile banking.
 
----
+### User Story
 
-# FR-2.2 Fraud Detection
+> As a household user, I want a digital wallet that shows my earnings from waste sales, so that I can track my income and withdraw money to my mobile banking account.
 
-## User Story
+### Details
 
-> "As an admin, I want fraud detection signals, so that I can identify fake listings, weight fraud, and payment abuse."
+- Every household account has an automatically created digital wallet with an initial balance of zero.
+- Wallet balance is shown in two states:
+  - Pending — funds awaiting confirmation
+  - Available — cleared funds ready for withdrawal
+- Funds move from Pending to Available once the collector confirms pickup completion.
+- A full ledger view shows every credit and debit with:
+  - Date
+  - Transaction ID
+  - Counterparty
+- Earnings are shown by:
+  - Day
+  - Week
+  - Month
+  - Waste category
+- Earnings reports can be exported as CSV or PDF.
+- Withdrawals are supported to:
+  - bKash
+  - Nagad
+  - Registered bank accounts
+- A minimum withdrawal threshold applies.
+- Withdrawals below the threshold are blocked.
+- A verified payout account must be linked before withdrawal.
+- The household can rate and review the local collector after each completed transaction:
+  - 1–5 stars
+  - Optional comment
+- One review is permitted per completed transaction.
 
----
+### Acceptance Criteria
 
-## Details
+- Given a completed pickup, then funds move from Pending to Available in the wallet.
+- Given an available balance above the minimum threshold, then a withdrawal is initiated successfully.
+- Given no payout account is linked, then withdrawal is blocked and the user is prompted to add one.
+- Given a completed transaction, then the household can submit a rating and it updates the collector's average score.
 
-The system provides fraud detection mechanisms including:
+### Failure Cases & Edge Cases
 
-- Weight variance detection.
-- Rapid account creation monitoring.
-- Chargeback detection.
-- Suspicious transaction identification.
-
-Flagged activities are:
-
-- Added to a fraud review queue.
-- Automatically reviewed based on configured rules.
-- Placed on payment hold when necessary.
-
-### Business Rules
-
-- Flagged transactions automatically hold funds until administrator review.
-- Fraud detection thresholds must be configurable.
-
-### Validation Rules
-
-- Fraud detection rules must contain valid threshold values.
-
----
-
-## Acceptance Criteria
-
-- Given a transaction that violates a fraud rule, when the system detects it, then:
-  - The transaction is placed on hold.
-  - The transaction is added to the review queue.
-
-- Given an administrator clears a fraud flag, when confirmation is completed, then:
-  - The transaction resumes.
-  - The decision is recorded in the audit log.
+- Withdrawal below minimum threshold: blocked with threshold amount shown.
+- Gateway failure during withdrawal: funds are not deducted; user is notified and prompted to retry.
+- Duplicate withdrawal request: second request is blocked; idempotency is enforced.
+- Household tries to review the same transaction twice: second review is blocked.
 
 ---
 
-## Failure Cases & Edge Cases
+# 3.1.5: FR-05 — Collector's Pickup Management
 
-| Case | Expected Behavior |
-|------|------------------|
-| False positive fraud detection | Administrator can clear the flag and restore the transaction. |
-| Incorrect fraud decision | Correction action is stored in audit logs. |
+**Covers:** Local collector zone assignment, pickup request handling, collection verification, and bulk lot aggregation for global collector handover.
 
----
+### User Story
 
-# FR-2.3 Pricing Management
+> As a local collector, I want to manage incoming pickup requests from households in my area, record collected waste, and prepare aggregated bulk lots for global collectors to pick up.
 
-## User Story
+### Details
 
-> "As an admin, I want to manage base rate cards and commission rates, so that platform economics remain updated."
+- After KYC approval, the local collector defines service zones/wards on a map and sets a daily pickup capacity.
+- The local collector receives real-time notifications when a household in their zone submits a pickup request.
+- The collector can:
+  - Accept
+  - Decline
+- Declined requests require a reason.
+- Accepted requests appear in the collector's daily schedule.
+- During or after pickup, the collector:
+  - Records actual collected weight.
+  - Uploads proof photos.
+  - Updates pickup status.
+- Pickup status flow:
 
----
+  `En Route → Arrived → Collected → Completed`
 
-## Details
+- **Business rule:** Actual weight must be entered before a pickup can be marked Completed.
+- **Business rule:** Significant weight differences are flagged for review.
+- The local collector aggregates completed pickups by waste category into bulk lots.
+- A bulk lot shows total weight per category.
+- A bulk lot can be marked **Ready for Global Collector**.
+- Collector dashboard shows:
+  - Category
+  - Weight
+  - Status
+- Waste status:
+  - Held
+  - Ready for pickup by global collector
+- The local collector cannot accept new requests beyond their daily capacity.
 
-Administrators can:
+### Acceptance Criteria
 
-- Set base prices for waste categories.
-- Configure regional pricing.
-- Define commission percentages.
-- Schedule future pricing changes.
+- Given an incoming request, then the collector receives a notification and can accept or decline.
+- Given the collector accepts, then the household is notified and the slot is confirmed.
+- Given the collector marks a pickup Completed with weight and photo, then the household's payment moves to Available.
+- Given a weight variance beyond tolerance, then the pickup is flagged for admin review.
+- Given pickups are aggregated into a bulk lot, then the lot appears in the collector's waste dashboard as Ready for Global Collector.
 
-### Business Rules
+### Failure Cases & Edge Cases
 
-- Pricing changes are version-controlled based on effective dates.
-- Historical transactions maintain the pricing rules applied at transaction time.
-
-### Validation Rules
-
-- Pricing values must remain within allowed limits.
-- Effective date conflicts must be prevented.
-
----
-
-## Acceptance Criteria
-
-- Given a new rate card with a future effective date, when the date arrives, then:
-  - New waste listings use the updated pricing.
-
-- Given overlapping effective-date ranges, when saving occurs, then:
-  - The system rejects the conflicting pricing configuration.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Overlapping pricing periods | Saving is blocked until the conflict is resolved. |
-| Invalid pricing value | System rejects the update. |
-
----
-
-# FR-2.4 Audit Logs & Reports
-
-## User Story
-
-> "As an admin, I want immutable audit logs and exportable reports, so that the platform remains accountable and compliant."
+- Collector tries to accept beyond daily capacity: blocked with a capacity-full message.
+- Collector goes offline mid-route: pickup status remains unchanged until the collector reconnects and updates it.
+- Pickup request expires with no response after 24 hours: request is auto-cancelled and the household is notified.
+- Mixed-category bulk lot attempted: system enforces one category per lot.
 
 ---
 
-## Details
-
-The system records sensitive activities including:
-
-- User bans.
-- User suspensions.
-- Payment releases.
-- Payout processing.
-- Pricing changes.
-- Configuration updates.
-
-Administrators can:
-
-- Search logs.
-- Filter logs.
-- Export reports for compliance purposes.
-
----
-
-## Business Rules
-
-- Audit logs must be append-only.
-- Audit records must be tamper-resistant.
-- Every log entry must contain:
-  - Actor
-  - Action
-  - Timestamp
-  - Target entity
-
----
-
-## Validation Rules
-
-- Audit records cannot be modified or deleted after creation.
-- Required audit fields must always be present.
-
----
-
-## Acceptance Criteria
-
-- Given a sensitive administrator action, when it is performed, then:
-  - An immutable audit log entry is generated.
-
-- Given a date range or administrator filter, when applied, then:
-  - Matching audit records are displayed.
-  - Records can be exported.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Audit log creation failure | The related sensitive action is blocked instead of executing without logging. |
-| Missing required log information | The log entry is rejected. |
-
-# 3.1.3 FR-03 — Household Management
-
-**Description:**  
-Covers household user profile management, waste listings, scheduling, wallet management, earnings tracking, transaction history, and review features.
-
----
-
-# FR-3.1 Household Profile Management
-
-## User Story
-
-> "As a household user, I want to manage my profile anytime and pin my addresses, so that collectors can reach me accurately."
-
----
-
-## Details
-
-The household user can:
-
-- Edit username.
-- Update profile photo.
-- Modify contact number.
-- Update home address.
-- Pin addresses using Google Maps.
-
-Additional features:
-
-- A household account can store multiple pickup locations.
-- Saved locations can be reused for future waste listings.
-
----
-
-## Acceptance Criteria
-
-- Given a valid address with a map location pin is saved, then:
-  - The address becomes immediately available as a selectable pickup location for future listings.
-
----
-
-# FR-3.2 Create Waste Listing
-
-## User Story
-
-> "As a household user, I want to list recyclable waste with an exact amount and category, so that buyers can purchase it."
-
----
-
-## Details
-
-The household user can:
-
-- Select waste category.
-- Enter waste weight or quantity.
-- Set expected selling price.
-- Upload waste images.
-- Select pickup location.
-- Choose available pickup time window.
-
-### Listing Requirements
-
-- Maximum 5 waste images can be attached.
-- Pickup location must be selected from saved addresses.
-
----
-
-## Acceptance Criteria
-
-- Given a valid waste listing with at least one uploaded image, then:
-  - The waste listing becomes visible in the marketplace.
-
----
-
-# FR-3.3 Waste Categorization
-
-## User Story
-
-> "As a household user, I want to categorize my waste correctly, so that it is visible to the appropriate buyers."
-
----
-
-## Details
-
-The platform provides default waste categories:
-
-- Plastic
-- Paper
-- Metal
-- Glass
-- E-waste
-- Organic
-- Textile
-- Mixed waste
-
-Additional features:
-
-- Relevant subcategories are available.
-  - Example:
-    - PET Plastic
-    - HDPE Plastic
-
-- An in-app guide provides examples to help users classify waste correctly.
-
----
-
-## Acceptance Criteria
-
-- Given that "E-waste" is selected, when the listing is submitted, then:
-  - The listing is matched only with recycling companies having valid e-waste handling licenses.
-
----
-
-# FR-3.4 Schedule Pickup
-
-## User Story
-
-> "As a household user, I want to schedule a pickup time slot, so that a collector arrives when I am available."
-
----
-
-## Details
-
-The household user can:
-
-- View available pickup time slots.
-- Select preferred collection time.
-- Confirm pickup scheduling.
-
-After booking:
-
-- Assigned collector information is displayed.
-- Collector name and contact details are visible.
-
-### Business Rules
-
-- Rescheduling or cancellation is free only up to 2 hours before the scheduled pickup time.
-
----
-
-## Acceptance Criteria
-
-- Given both parties confirm the transaction and pickup slot, then:
-  - A collector is assigned.
-  - Both household and collector receive notifications.
-
----
-
-# FR-3.5 Household Wallet
-
-## User Story
-
-> "As a household user, I want a wallet to hold my earnings, so that I can track and withdraw money from waste sales."
-
----
-
-## Details
-
-The wallet provides:
-
-### Balance Types
-
-- **Pending Balance**
-  - Money held in escrow until transaction completion.
-
-- **Available Balance**
-  - Cleared funds available for withdrawal.
-
-### Wallet Features
-
-- Complete transaction ledger.
-- Credit and debit history.
-- Withdrawal support through:
+# 3.1.6: FR-06 — Waste Dashboard for Collector
+
+**Covers:** The local collector's dashboard showing held waste inventory, earnings summary, and payout status.
+
+### User Story
+
+> As a local collector, I want a dashboard that shows all the waste I currently hold, my total earnings, and any pending payments, so that I can track my inventory and finances.
+
+### Details
+
+- Dashboard displays all waste currently held by the collector.
+- Waste is broken down by:
+  - Category
+  - Total weight
+- Each lot entry shows:
+  - Waste category
+  - Total weight (kg)
+  - Date collected
+  - Current status
+- Lot statuses:
+  - Held
+  - Ready for Global Collector
+  - Handed Over
+- Earnings section shows:
+  - Total revenue earned
+  - Platform commission deducted
+  - Net payout
+- Earnings can be filtered by:
+  - Day
+  - Week
+  - Month
+  - Waste category
+- Dashboard shows payments as:
+  - Pending — awaiting global collector confirmation
+  - Available — cleared
+- Collector can initiate withdrawals from available balance to:
   - bKash
   - Nagad
   - Bank account
+- Transaction history ledger shows all past credits and debits.
+- Earnings reports can be exported as CSV or PDF.
 
----
-
-## Acceptance Criteria
-
-- Given a completed waste sale, when delivery confirmation occurs, then:
-  - Funds move from pending balance to available balance.
-
----
-
-# FR-3.6 Earnings Tracking
-
-## User Story
-
-> "As a household user, I want to see my earnings over time, so that I understand how much I earn from recycling."
-
----
-
-## Details
-
-The system provides:
-
-- Total earnings overview.
-- Daily earnings.
-- Weekly earnings.
-- Monthly earnings.
-- Waste category-based earnings analysis.
-
-Export options:
-
-- CSV report.
-- PDF report.
-
----
-
-## Acceptance Criteria
-
-- Given completed transactions, when the user opens the earnings section, then:
-  - Total earnings and category-based breakdown are displayed.
-
----
-
-# FR-3.7 Transaction History
-
-## User Story
-
-> "As a household user, I want a history of all my transactions, so that I can review past sales and receipts."
-
----
-
-## Details
-
-The transaction history includes:
-
-- Chronological transaction list.
-- Transaction status:
-  - Pending
-  - Completed
-  - Cancelled
-  - Disputed
-
-Users can:
-
-- Filter transactions by type.
-- Filter by status.
-- Filter by date range.
-- Open detailed receipts.
-
----
-
-## Acceptance Criteria
-
-- Given previous transactions, when the user opens transaction history, then:
-  - Transactions appear in newest-first order with status information.
-
-- Given a selected transaction, then:
-  - A complete transaction receipt is displayed.
-
----
-
-# FR-3.8 Rate & Review Collector/Company
-
-## User Story
-
-> "As a household user, I want to rate and review after completing a transaction, so that service quality is maintained across the platform."
-
----
-
-## Details
-
-After completing a transaction, the household user can:
-
-- Provide a rating from 1 to 5 stars.
-- Add an optional review comment.
-
-### Business Rules
-
-- Only one review is allowed per completed transaction.
-- Ratings contribute to the counterparty's overall public rating score.
-
----
-
-## Acceptance Criteria
-
-- Given a completed transaction, when a rating is submitted, then:
-  - The counterparty's average rating score is updated immediately.
-
-# 3.1.4 FR-04 — Collector Management
-
-**Description:**  
-Covers collector onboarding, KYC verification, service area management, pickup handling, route optimization, collection tracking, inventory management, and earnings monitoring.
-
----
-
-# FR-4.1 Collector Registration & KYC
-
-## User Story
-
-> "As a collector, I want to register and submit verification documents, so that I can operate legally on the platform."
-
----
-
-## Details
-
-Collectors must provide:
-
-- Personal information.
-- National ID (NID).
-- Profile photo.
-- Vehicle information.
-- Supporting verification documents.
-
-The registration process includes:
-
-- Submission of application to administrators.
-- Administrator review.
-- Verification status tracking.
-
-### Verification Status
-
-Collectors can view:
-
-- Pending
-- Approved
-- Rejected
-
-The collector receives notifications whenever the verification status changes.
-
----
-
-## Acceptance Criteria
-
-- The collector shall submit all mandatory registration information and required verification documents.
-
-- The administrator shall approve or reject the application, and the collector shall receive a status notification.
-
-- Only approved collectors shall be able to accept pickup requests.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Missing mandatory information | Registration submission is rejected. |
-| Duplicate account or National ID | Registration is blocked. |
-| KYC rejection | Collector receives rejection reason and can resubmit. |
-
----
-
-# FR-4.2 Area / Zone Assignment
-
-## User Story
-
-> "As a collector, I want to define the areas I serve, so that I only receive relevant pickup requests."
-
----
-
-## Details
-
-Collectors can:
-
-- Select service zones.
-- Update operational coverage areas.
-- Define daily collection capacity.
-
-The system uses assigned zones to match collectors with suitable household pickup requests.
-
----
-
-## Acceptance Criteria
-
-- Collectors shall be able to select one or more service zones.
-
-- Collectors shall be able to edit service areas at any time.
-
-- Pickup requests shall only be generated from assigned zones.
-
-- Updated zone information shall become effective immediately.
-
----
-
-# FR-4.3 Pickup Management
-
-## User Story
-
-> "As a collector, I want to manage pickup requests, so that I can efficiently organize my collection schedule."
-
----
-
-## Details
-
-Collectors can:
-
-- View incoming pickup requests.
-- Accept pickup requests.
-- Decline pickup requests.
-- Reschedule eligible pickup requests.
-
-The system maintains:
-
-- Daily pickup schedule.
-- Accepted collection tasks.
-- Pickup status information.
-
----
-
-## Acceptance Criteria
-
-- Collectors shall be able to accept or decline pickup requests.
-
-- Accepted requests shall automatically appear in the collector's schedule.
-
-- Households shall receive notifications after collector decisions.
-
----
-
-# FR-4.4 Route Optimization
-
-## User Story
-
-> "As a collector, I want an optimized collection route, so that I can reduce travel time and fuel consumption."
-
----
-
-## Details
-
-The system provides:
-
-- Optimized routes for accepted pickups.
-- Automatic route updates when:
-  - New pickups are added.
-  - Existing pickups are cancelled.
-
-Route optimization considers:
-
-- Pickup locations.
-- Travel distance.
-- Collection sequence.
-
----
-
-## Acceptance Criteria
-
-- Optimized routes shall be generated automatically.
-
-- Routes shall update after schedule modifications.
-
-- The generated route should minimize travel distance where possible.
-
----
-
-# FR-4.5 Collection Tracking
-
-## User Story
-
-> "As a collector, I want to update pickup status, so that households receive real-time progress updates."
-
----
-
-## Details
-
-Collectors can:
-
-- Update pickup status.
-- Record actual collected waste weight.
-- Upload proof-of-collection photos.
-
-The system provides real-time updates to households.
-
----
-
-## Acceptance Criteria
-
-- Collected waste weight shall be recorded.
-
-- Proof-of-collection photos shall be uploaded.
-
-- Households shall receive pickup status notifications.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Weight not entered | Collection cannot be marked as completed. |
-| Collected weight differs significantly from listing | Pickup is automatically flagged for review. |
-
----
-
-# FR-4.6 Aggregated Inventory Management
-
-## User Story
-
-> "As a collector, I want to combine collected waste into inventory lots, so that I can sell them in bulk."
-
----
-
-## Details
-
-Collectors can:
-
-- Combine collected waste based on category.
-- Generate inventory lots.
-- Calculate total available weight.
-- Publish bulk waste listings for recycling companies.
-
-### Inventory Rules
-
-- Waste items are grouped according to category.
-- Total weight is automatically calculated.
-- Bulk inventory becomes available in the marketplace after publishing.
-
----
-
-## Acceptance Criteria
-
-- Waste shall be grouped by category.
-
-- Total inventory weight shall be calculated.
-
-- Bulk waste listings shall be published for recycling companies.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Mixed waste categories | Different categories cannot be combined into one inventory lot. |
-| Empty inventory lot | Publishing is prevented. |
-
----
-
-# FR-4.7 Collector Earnings Dashboard
-
-## User Story
-
-> "As a collector, I want an earnings dashboard, so that I can monitor my income and payout history."
-
----
-
-## Details
-
-The earnings dashboard displays:
-
-- Total revenue.
-- Platform commissions.
-- Net earnings.
-- Payout history.
-
-Collectors can filter earnings based on:
-
-- Date range.
-- Collection period.
-- Operational zone.
-
----
-
-## Acceptance Criteria
-
-- Revenue and commission details shall be displayed.
-
-- Collectors shall be able to filter earnings by selected periods.
-
-- Net earnings shall be calculated automatically.
-
-# 3.1.5 FR-05 — Recycling Company Management
-
-**Description:**  
-Covers subscription access, demand posting, marketplace browsing, bidding, purchase orders, recurring inventory management, and reporting features for recycling companies.
-
----
-
-# FR-5.1 Subscription Management
-
-## User Story
-
-> "As a recycling company, I want to subscribe to a plan, so that I can access the marketplace and buy materials."
-
----
-
-## Details
-
-The platform provides subscription plans:
-
-- Basic
-- Pro
-- Enterprise
-
-Subscription features:
-
-- Plans automatically renew.
-- Invoices are generated automatically.
-- Companies can manage subscription status.
-
-### Business Rules
-
-- Marketplace access requires an active subscription.
-- Failed renewals provide a grace period before access restriction.
-
----
-
-## Acceptance Criteria
-
-- Given a company selects a subscription plan and completes successful payment, then:
-  - Marketplace access is unlocked.
-
-- Given a failed renewal after the grace period, then:
-  - Marketplace access is restricted.
-  - The company receives a renewal prompt.
-
----
-
-# FR-5.2 Post Waste Demand
-
-## User Story
-
-> "As a recycling company, I want to post my material demand, so that households and collectors can fulfill it."
-
----
-
-## Details
-
-A demand post contains:
-
-- Waste category.
-- Required quantity.
-- Target price.
-- Location radius.
-- Validity period.
-
-### Business Rules
-
-- Demand posts are matched with available waste listings through the matching engine.
-
----
-
-## Acceptance Criteria
-
-- Given an active demand post with matching listings, then:
-  - Suppliers receive notifications.
-
-- Given an expired demand post, then:
-  - It becomes archived and inactive.
-
----
-
-# FR-5.3 Marketplace Access / Browse Listings
-
-## User Story
-
-> "As a recycling company, I want to browse available waste listings, so that I can find and purchase suitable materials."
-
----
-
-## Details
-
-Companies can:
-
-- Browse waste listings.
-- View listings in:
-  - Grid layout.
-  - List layout.
-
-Listings can be sorted by:
-
-- Price.
-- Quantity.
-- Distance.
-- Seller rating.
-
-### Business Rules
-
-- Only companies with active subscriptions can view complete listing details.
-- Unlicensed companies cannot access restricted categories such as e-waste.
-
----
-
-## Acceptance Criteria
-
-- Given an active subscription, when browsing the marketplace, then:
-  - Full waste listing details are displayed.
-
-- Given a company without required licensing, when browsing e-waste listings, then:
-  - Those listings remain hidden.
-
----
-
-# FR-5.4 Bid Management
-
-## User Story
-
-> "As a recycling company, I want to place and manage bids on listings, so that I can compete to purchase materials."
-
----
-
-## Details
-
-Companies can:
-
-- Place bids.
-- Edit bids.
-- Withdraw bids.
-
-Bid status includes:
-
-- Leading.
-- Outbid.
-- Won.
-- Lost.
-
-Additional feature:
-
-- Companies can configure automatic bidding up to a maximum amount.
-
----
-
-## Acceptance Criteria
-
-- Given an active listing, when a valid bid is submitted, then:
-  - The bid is registered.
-  - Current bid status is displayed.
-
-- Given another buyer places a higher bid, then:
-  - The company receives an outbid notification.
-
----
-
-# FR-5.5 Create Purchase Order
-
-## User Story
-
-> "As a recycling company, I want to issue a purchase order on a won or accepted deal, so that the transaction and logistics can begin."
-
----
-
-## Details
-
-A purchase order contains:
-
-- Transaction terms.
-- Quantity.
-- Price details.
-
-Creating a purchase order:
-
-- Generates the order.
-- Locks the waste listing.
-- Initiates escrow payment hold.
-
-### Business Rules
-
-- Payment remains in escrow until delivery confirmation.
-- Locked listings cannot be purchased by another buyer.
-
----
-
-## Acceptance Criteria
-
-- Given an accepted deal, when a purchase order is created, then:
-
-  - Escrow holds the payment.
-  - Logistics scheduling begins.
-
-- Given insufficient escrow funds, when creating a purchase order, then:
-
-  - Order creation is blocked.
-  - User receives a top-up request.
-
----
-
-# FR-5.6 Inventory Requests
-
-## User Story
-
-> "As a recycling company, I want to request recurring inventory, so that I maintain a steady supply of materials."
-
----
-
-## Details
-
-Companies can create recurring inventory requests based on:
-
-- Waste category.
-- Supply frequency.
-- Preferred suppliers.
-
-Recurring requests can be:
-
-- Paused.
-- Resumed.
-
----
-
-## Acceptance Criteria
-
-- Given an active recurring inventory request, when a cycle starts, then:
-  - Matching supply is automatically sourced.
-
-- Given a paused request, when the cycle begins, then:
-  - No sourcing activity occurs.
-
----
-
-# FR-5.7 Company Reporting Dashboard
-
-## User Story
-
-> "As a recycling company, I want reports on purchases and supply, so that I can plan procurement and meet targets."
-
----
-
-## Details
-
-The reporting dashboard provides:
-
-- Purchase volume analysis.
-- Spending analysis.
-- Supplier distribution.
-- Environmental impact reports.
-
-Export options are available for generated reports.
-
----
-
-## Acceptance Criteria
-
-- Given purchase history, when the dashboard loads, then:
-
-  - Purchase volume is displayed.
-  - Spending information is displayed.
-  - Supplier mix is visualized.
-
-- Given a selected date range, when exporting, then:
-
-  - A report file is generated.
-
-# 3.1.6 FR-06 — Marketplace & Logistics
-
-**Description:**  
-Covers waste listing discovery, search, pricing, bidding, matching, scheduling, route planning, delivery tracking, and handover verification processes.
-
----
+### Acceptance Criteria
 
-# FR-6.1 Waste Listings Feed
+- Given the collector opens the dashboard, then held waste by category and weight is displayed accurately.
+- Given a global collector completes a handover, then the relevant lot's status updates to Handed Over and payment moves to Available.
+- Given the collector applies a period filter, then earnings figures update accordingly.
+- Given available balance is above the minimum threshold, then withdrawal is initiated successfully.
 
-## User Story
+### Failure Cases & Edge Cases
 
-> "As a buyer, I want a unified feed of available listings, so that I can discover materials to purchase."
+- Dashboard loads with no data: a friendly empty state is shown.
+- Withdrawal below minimum threshold: blocked with guidance.
+- Global collector handover not yet confirmed: payment remains in Pending state; dashboard reflects this clearly.
 
----
-
-## Details
-
-The marketplace provides:
-
-- Paginated waste listing feed.
-- Active listing information.
-- Real-time availability updates.
-
-Each listing displays:
-
-- Waste category.
-- Quantity.
-- Price.
-- Availability status.
-
-### Business Rules
-
-- Sold listings are excluded from the default feed.
-- Expired listings are automatically removed from active view.
-
----
-
-## Acceptance Criteria
-
-- The system shall display a paginated feed of active listings with required information.
-
-- Sold or expired listings shall not appear in the default marketplace feed.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Listing becomes unavailable while viewing | Display "No longer available" message. |
-| No listings available | Display an empty feed state. |
-
----
-
-# FR-6.2 Search & Filtering
-
-## User Story
-
-> "As a buyer, I want to search and filter listings, so that I can quickly find exactly what I need."
-
----
-
-## Details
-
-Users can search listings using:
-
-- Keywords.
-
-Listings can be filtered by:
-
-- Waste category.
-- Quantity.
-- Price range.
-- Distance.
-- Seller rating.
-
-### Business Rules
-
-- Multiple filters are combined using AND logic.
-- Users can save filter presets for future searches.
-
----
-
-## Acceptance Criteria
-
-- Multiple filters shall work together using AND logic.
-
-- Only matching listings shall be displayed.
-
-- Buyers shall be able to save and reuse filter presets.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Minimum filter value is greater than maximum value | Display validation error. |
-| No matching listings found | Show empty state with suggestions. |
-
----
-
-# FR-6.3 Dynamic Pricing Engine
-
-## User Story
-
-> "As the platform, I want to suggest prices based on market data, so that listings are competitively and fairly priced."
-
----
-
-## Details
-
-The pricing engine generates suggested prices based on:
-
-- Waste category.
-- Region.
-- Supply and demand information.
-
-Features:
-
-- Suggested price range for new listings.
-- Seller can override suggested price.
-- Admin-defined base prices are used when market data is insufficient.
-
----
-
-## Acceptance Criteria
-
-- Suggested price range shall appear after selecting category and region.
-
-- A warning shall appear when the seller sets a significantly higher price than the recommended range.
-
----
-
-# FR-6.4 Bidding & Auctions
-
-## User Story
-
-> "As a seller, I want to auction listings to the highest bidder, so that I can maximize value on high-demand materials."
-
----
-
-## Details
-
-Sellers can:
-
-- Create timed auctions.
-- Configure minimum bid increments.
-- Set optional reserve prices.
-
-Auction features:
-
-- Live bid updates.
-- Automatic closing at scheduled time.
-- Highest valid bid selection.
-
----
-
-## Acceptance Criteria
-
-- Auction shall automatically close at the scheduled ending time.
-
-- Highest valid bidder shall receive the listing.
-
-- Bidders shall receive live bid updates.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Highest bid is below reserve price | Auction ends without selling. |
-| Two bidders place identical bids | Earlier bid wins. |
-
----
-
-# FR-6.5 Matching Engine
-
-## User Story
-
-> "As the platform, I want to match supply listings to company demands, so that deals form efficiently."
-
----
-
-## Details
-
-The matching engine compares:
-
-- Waste category.
-- Required quantity.
-- Price compatibility.
-- Location distance.
-
-Matches are ranked using:
-
-- Compatibility score.
-- Supplier verification status.
-- Seller rating.
-
-### Business Rules
-
-- E-waste demands can only match licensed suppliers.
-
----
-
-## Acceptance Criteria
-
-- Matches shall be ranked based on compatibility score.
-
-- Both parties shall receive notifications after successful matching.
-
-- E-waste matching shall only include licensed suppliers.
-
----
-
-# FR-6.6 Pickup Scheduling Coordination
-
-## User Story
-
-> "As the platform, I want to coordinate pickup scheduling across parties, so that collections and deliveries happen on time."
-
----
-
-## Details
-
-The platform synchronizes:
-
-- Household availability.
-- Collector schedule.
-- Logistics calendar.
-
-A pickup slot includes:
-
-- Date.
-- Time.
-- Assigned collector.
-- Delivery information.
-
-### Business Rules
-
-- A pickup slot becomes final only after confirmation from all involved parties.
-- Double booking is prevented.
-
----
-
-## Acceptance Criteria
-
-- Pickup slots shall be locked only after confirmation from all parties.
-
-- The system shall prevent assigning the same driver or vehicle to multiple tasks.
-
----
-
-# FR-6.7 Route Planning
-
-## User Story
-
-> "As a logistics coordinator, I want planned delivery routes, so that drivers complete runs efficiently."
-
----
-
-## Details
-
-The system generates multi-stop routes considering:
+## 3.1.7 FR-07 — Subscription Management of Companies
 
-- Vehicle capacity.
-- Delivery time windows.
-- Pickup and delivery locations.
+**Covers:** recycling company subscription plan selection, renewal, and access control.
 
-### Business Rules
+### User Story
 
-- Over-capacity loads are automatically divided into multiple delivery runs.
+> As a recycling company, I want to subscribe to a plan after KYC approval, so that I can access the waste marketplace newsfeed and place purchase orders.
 
----
-
-## Acceptance Criteria
-
-- Routes shall optimize stop sequences based on capacity and time constraints.
-
-- Over-capacity deliveries shall automatically be split.
-
----
-
-# FR-6.8 Driver Assignment
-
-## User Story
-
-> "As a logistics coordinator, I want to assign drivers to runs, so that every pickup and delivery has an owner."
-
----
-
-## Details
-
-Drivers are assigned based on:
-
-- Availability.
-- Distance from task location.
-- Verification status.
-
-The system supports automatic reassignment if a driver fails to appear.
-
----
-
-## Acceptance Criteria
-
-- Available verified drivers shall be assigned to unassigned runs.
-
-- Runs shall automatically be reassigned when a no-show is detected.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| No available driver found | Task is escalated to logistics coordinator. |
-
----
-
-# FR-6.9 Delivery Tracking
-
-## User Story
-
-> "As a buyer or seller, I want to track delivery status live, so that I know where my materials are."
-
----
-
-## Details
-
-The tracking system provides:
-
-- Live delivery status.
-- Estimated arrival time (ETA).
-- Map-based location tracking.
-
-### Business Rules
-
-- Location sharing is enabled only during active delivery.
-
----
-
-## Acceptance Criteria
-
-- Current delivery status and ETA shall be displayed during active delivery.
-
-- Complete delivery status history shall be available after completion.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| GPS unavailable | System provides status-only tracking. |
-
----
-
-# FR-6.10 QR Verification at Handover
-
-## User Story
-
-> "As the platform, I want QR-based verification at handover, so that the right goods reach the right party and escrow releases correctly."
-
----
-
-## Details
-
-For every purchase order or pickup:
-
-- Unique QR code is generated.
-- Recipient scans QR code during handover.
-- Timestamp and location are recorded.
-
-Successful verification:
-
-- Confirms transfer.
-- Releases escrow funds.
-
-### Business Rules
-
-- Each QR code can be used only once.
-
----
-
-## Acceptance Criteria
-
-- A unique QR code shall be generated for every purchase order or pickup.
-
-- Successful QR verification shall:
-  - Release escrow funds.
-  - Record timestamp.
-  - Record location.
+### Details
 
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Invalid, expired, or already used QR code | Verification is blocked. |
-| QR does not match purchase order | Transfer is blocked and dispute is created. |
-
-# 3.1.7 FR-07 — Platform Operations
-
-**Description:**  
-Covers platform wallet management, commission calculation, refund processing, mobile banking integration, notifications, and environmental impact reporting.
-
----
-
-# FR-7.1 Wallet System
-
-## User Story
-
-> "As a user, I want a wallet account to be automatically created after registration, so that I can receive and manage earnings and transactions."
-
----
-
-## Details
-
-The platform automatically creates a digital wallet for every successfully registered user.
-
-Wallet features:
-
-- Unique wallet ID generation.
-- Balance management.
-- Transaction tracking.
-- Earnings and payment storage.
-
-### Initial Wallet State
-
-- Initial balance: 0.
-
----
-
-## Acceptance Criteria
-
-- The wallet shall be automatically created after successful registration.
-
-- Each wallet shall have:
-  - A unique wallet ID.
-  - Zero initial balance.
-
-- Users shall receive a wallet creation confirmation notification.
-
----
-
-## Failure Cases & Edge Cases
-
-| Case | Expected Behavior |
-|------|------------------|
-| Registration fails | Wallet creation shall not occur. |
-| Wallet generation failure | Error shall be logged and administrator shall be notified. |
-
----
-
-# FR-7.2 Commission Calculation
-
-## User Story
+- After KYC approval, the company is presented with available subscription plans (e.g., Basic, Pro, Enterprise) with features and pricing.
+- Payment is made via bKash, Nagad, or bank transfer.
+- The subscription is time-bound (monthly or annual); an invoice is generated on each renewal.
+- **Business Rule:** Marketplace access (newsfeed and order placement) is gated behind an active subscription.
+- **Business Rule:** If a renewal payment fails, a grace period of 3 days is granted; after that, marketplace access is restricted.
+- The company can upgrade or downgrade the plan; changes take effect at the next renewal cycle.
+- Admins can create, edit, archive, and comp (grant free access to) subscription plans.
+- Archiving a plan that currently has active subscribers is blocked; the plan is marked as no-longer-available for new signups instead.
 
-> "As an administrator, I want commissions to be automatically calculated, so that transaction processing becomes automated."
+### Acceptance Criteria
 
----
-
-## Details
-
-The platform automatically calculates commissions based on predefined business rules.
-
-Commission system includes:
-
-- Category-based commission rates.
-- Transaction-based commission rules.
-- Automatic deduction during transactions.
-
-Commission details are displayed in:
-
-- Transaction summaries.
-- Payment records.
-
----
-
-## Acceptance Criteria
-
-- Commission shall be calculated automatically.
-
-- Commission rates may vary depending on user category and transaction type.
+- Given KYC approval, then the company is prompted to select a subscription plan before accessing the marketplace.
+- Given a successful payment, then marketplace access is unlocked and an invoice is generated.
+- Given a failed renewal past the grace period, then marketplace access is restricted and a renew prompt is shown on login.
+- Given an admin archives an in-use plan, then it is marked unavailable for new signups but existing subscribers are unaffected.
 
-- Commission deductions shall be visible in transaction summaries.
+### Failure Cases & Edge Cases
 
----
-
-# FR-7.3 Refund Management
+- Payment gateway timeout: transaction is shown as pending; balance is not deducted; user is prompted to retry.
+- Company tries to access marketplace before subscribing: redirected to subscription selection screen.
+- Duplicate payment request: second request is blocked; idempotency enforced.
 
-## User Story
 
-> "As a user, I want to request a refund for disputed transactions, so that incorrect payments can be corrected."
-
 ---
-
-## Details
 
-Users can submit refund requests containing:
+## 3.1.8 FR-08 — Company Dashboard
 
-- Transaction information.
-- Refund reason.
-- Supporting details.
+**Covers:** the two primary screens available to subscribed recycling companies: the waste lot newsfeed and the procurement dashboard.
 
-The system manages:
+### FR-8.1 Waste Lot Newsfeed
 
-- Refund request submission.
-- Refund review process.
-- Refund status tracking.
+#### User Story
 
----
+> As a subscribed recycling company, I want to browse a region-based newsfeed of available waste lots held by local collectors, so that I can add lots to my list and place purchase orders.
 
-## Acceptance Criteria
+#### Details
 
-- Users shall provide a valid refund reason.
+- The newsfeed displays available waste lots from local collectors, filtered by the company's registered service regions.
+- Each lot card shows:
+  - Waste category
+  - Total weight (kg)
+  - Collector name and rating
+  - Region
+  - Asking price per kg
+- The company can filter lots by:
+  - Category
+  - Weight range
+  - Price range
+  - Region
+  - Collector rating
+- The company can add a lot to their Order List for later, or place an order immediately.
+- Placed orders are sent to the local collector for confirmation; a global collector is then assigned for transport.
+- **Business Rule:** Only active-subscription companies can view lot details and place orders.
+- **Business Rule:** E-waste lots are visible only to companies licensed for e-waste handling.
 
-- Refund requests shall be stored in the system.
+#### Acceptance Criteria
 
-- Users shall receive updates regarding refund status.
+- Given an active subscription, then available lots in the company's regions are displayed.
+- Given the company adds a lot to the Order List, then it is saved and accessible from the dashboard.
+- Given the company places an order, then the local collector is notified and a global collector is assigned.
+- Given an expired subscription, then lot details are hidden and a renew prompt is shown.
 
----
+#### Failure Cases & Edge Cases
 
-## Failure Cases & Edge Cases
+- Lot becomes unavailable while being viewed: a **"No longer available"** message is shown on order attempt.
+- No lots available in the company's region: a friendly empty state with suggestions to expand the region filter is shown.
+- E-waste lot viewed by an unlicensed company: the lot is hidden from their feed.
 
-| Case | Expected Behavior |
-|------|------------------|
-| Refund requested for completed and expired transaction | Request shall be rejected. |
-| Duplicate refund request | Duplicate request shall not be accepted. |
 
----
+### FR-8.2 Company Procurement Dashboard
 
-# FR-7.4 Mobile Banking Integration
+#### User Story
 
-## User Story
+> As a subscribed recycling company, I want a dashboard showing my total orders, pending and ongoing orders, and waste type breakdown with financial summary, so that I can track my procurement activity.
 
-> "As a user, I want mobile banking support, so that payments can be completed conveniently."
+#### Details
+
+- The dashboard displays:
+  - Total orders placed
+  - Pending orders (awaiting collector confirmation)
+  - Ongoing orders (in transit)
+  - Completed orders
+- A waste type breakdown chart shows how much of each category (kg) has been ordered in the current period.
+- A financial summary shows:
+  - Total spend
+  - Pending payments
+  - Transaction history
+- The company can filter the dashboard by date range and waste category.
+- Orders can be exported as a CSV or PDF report.
+- Environmental impact summary shows estimated CO2 savings from recycled materials.
+
+#### Acceptance Criteria
+
+- Given order history exists, then total, pending, ongoing, and completed orders are displayed accurately.
+- Given the company applies a category filter, then figures update to show only that category's data.
+- Given a completed delivery, then the order moves to **Completed** and the financial summary updates.
+
+#### Failure Cases & Edge Cases
+
+- No order history: a friendly empty state is shown.
+- Export with an empty date range: blocked with a prompt to select a valid range.
+
+
+---
+
+## 3.1.9 FR-09 — Notification System
+
+**Covers:** real-time, push, and in-app notifications for all platform users, including households, local collectors, global collectors, recycling companies, and administrators.
+
+### User Story
+
+> As a platform user, I want to receive real-time notifications about activities relevant to me, so that I can stay informed and take required actions promptly.
+
+### Details
+
+#### Household Notifications
+
+Households receive notifications for:
+
+- Pickup request updates
+- Collector assignment
+- Pickup acceptance
+- Collector arrival
+- Pickup completion
+- Payment availability
+- Withdrawal status
+- Review reminders
+- Account status changes
+- Admin messages
+
+#### Local Collector Notifications
+
+- Local collectors receive a push notification and an in-app alert when a household in their registered service zone submits a pickup request.
+- The notification includes:
+  - Household name
+  - Waste category
+  - Estimated weight
+  - Pickup address (zone-level)
+  - Preferred pickup time
+- The local collector can **Accept** or **Decline** directly from the notification.
+- If no response is given within 30 minutes, the pickup request is automatically forwarded to the next available local collector in the zone.
+- Local collectors also receive notifications for:
+  - Upcoming pickups
+  - Pickup cancellations
+  - Weight variance flags
+  - Bulk lot status changes
+  - Global collector assignments
+  - Payments
+  - Account status changes
+  - Admin messages
+
+#### Global Collector Notifications
+
+- Global collectors receive a notification when a local collector marks a bulk lot as **Ready for Pickup** or when a new bulk lot is assigned to them.
+- The notification includes:
+  - Local collector name
+  - Lot categories
+  - Total weight
+  - Pickup location
+  - Destination company
+  - Scheduled pickup information
+- Global collectors also receive notifications for:
+  - Pickup schedule changes
+  - Handover updates
+  - Delivery reminders
+  - Payment updates
+  - Account status changes
+  - Admin messages
+
+#### Recycling Company Notifications
+
+Recycling companies receive notifications for:
+
+- New relevant waste lots
+- Order confirmation
+- Global collector assignment
+- Order transit and delivery updates
+- Payment status
+- Subscription activation
+- Upcoming renewal
+- Failed renewal
+- Grace-period status
+- KYC or licence status changes
+- Admin messages
+
+#### Administrator Notifications
+
+Administrators receive notifications for:
+
+- New KYC submissions
+- Fraud flags
+- Significant weight variance
+- Suspicious account activity
+- Payment or payout failures
+- Subscription issues
+- Pickup or delivery delays
+- Security events
+- Audit logging failures
+- Other operational issues requiring attention
+
+### Notification Categories
+
+Notifications are categorized based on their type:
+
+- Pickup
+- Order
+- Payment
+- Wallet
+- Subscription
+- KYC
+- Security
+- Fraud
+- Account
+- System
+
+### Notification Priority
+
+Notifications may have the following priority levels:
+
+- **Normal**
+- **Important**
+- **Urgent**
+- **Critical**
+
+### Notification Preferences
+
+- Notification preferences can be configured per category and available delivery channel.
+- Users may mute non-urgent updates.
+- Mandatory security and critical account notifications cannot be disabled.
+- All notifications are stored in an in-app inbox with:
+  - Timestamp
+  - Read/unread status
+- The application displays an unread notification count.
+- Users can mark individual notifications or all notifications as read.
+- Where applicable, notifications provide contextual actions such as:
+  - View Pickup
+  - Accept
+  - Decline
+  - Track Pickup
+  - View Order
+  - View Wallet
+  - Retry Payment
+  - Review KYC
+  - Renew Subscription
+
+### Acceptance Criteria
+
+- Given a household submits a request in a local collector's zone, then the eligible collector receives a push and in-app notification within 30 seconds.
+- Given the local collector accepts from the notification, then the household is notified of acceptance.
+- Given no local collector responds within 30 minutes, then the request is forwarded to the next available collector.
+- Given a pickup status changes, then the household receives the relevant pickup status notification.
+- Given a completed pickup causes the household's payment to become available, then the household receives a payment notification.
+- Given a bulk lot is marked Ready, then the assigned global collector receives a pickup notification.
+- Given a global collector is assigned to an order, then the relevant local collector and recycling company receive the appropriate assignment notification.
+- Given an order moves to In Transit or Delivered, then the recycling company receives the corresponding order status notification.
+- Given a recycling company's subscription is approaching renewal or its renewal payment fails, then the company receives the appropriate subscription notification.
+- Given a new KYC submission or high-risk fraud flag is created, then the appropriate administrator receives a notification.
+- Given a notification is generated, then it appears in the recipient's in-app inbox with unread status.
+- Given a user opens or marks a notification as read, then its read/unread status is updated.
+- Given a notification contains a contextual action, then selecting the action opens the corresponding record or workflow.
+
+### Failure Cases & Edge Cases
+
+- Push notification token invalid (user reinstalled app): token is refreshed silently where possible; the notification remains available in the in-app inbox.
+- User is offline when a notification is sent: the notification is queued and delivered when the user comes online.
+- Push or email delivery fails: the in-app notification remains available and failed delivery is retried where applicable.
+- Duplicate notification event is received: duplicate notifications for the same event are prevented.
+- All local collectors in a zone decline or fail to respond: the household is notified and the request remains open for 24 hours before auto-expiry.
+- A referenced pickup, order, bulk lot, or transaction is cancelled or no longer available: the notification remains in history, but opening it shows the current status or an appropriate unavailable message.
+- User disables an optional notification category: the preference is respected, while mandatory security and critical account notifications continue to be delivered.
+- Notification service is temporarily unavailable: the originating business operation is not duplicated or rolled back; the notification is queued for retry.
+- User is logged in on multiple devices: notification read/unread status remains synchronized across active sessions.
+
+
+---
+
+## 3.1.10 FR-10 — Payment
+
+**Covers:** wallet top-up, payment processing, payout to mobile banking, and commission deduction for all user roles.
+
+### User Story
+
+> As a user, I want to make and receive payments through bKash or Nagad, so that all financial transactions on the platform are fast, secure, and traceable.
+
+### Details
+
+- Supported payment channels:
+  - bKash
+  - Nagad
+  - Registered bank accounts
+- Payment flows:
+  1. Company pays for a waste lot order.
+  2. Platform pays local collector after global collector confirms handover.
+  3. Platform pays household after local collector confirms pickup.
+- Platform commission is automatically calculated and deducted from each transaction before payout.
+- Commission rates are configurable by the admin per transaction type and category.
+- Every transaction generates an immutable ledger entry containing:
+  - Amount
+  - Commission deducted
+  - Net payout
+  - Timestamp
+  - Transaction ID
+- Payment status transitions:
+
+  `Initiated → Processing → Completed / Failed`
+
+- On payment failure, funds are not deducted and the user is notified with a retry option.
+- Duplicate payment requests are detected and blocked using an idempotency key.
+- Payout requires a verified mobile banking number or bank account linked to the user's profile.
+- A minimum payout threshold applies; payouts below the threshold are blocked.
+- All webhook callbacks from payment gateways are signature-verified before processing.
+
+### Acceptance Criteria
+
+- Given a successful payment, then the wallet is credited exactly once and a ledger entry is created.
+- Given a duplicate webhook, then no double-credit occurs.
+- Given a payment failure, then no balance change occurs and the user is notified.
+- Given commission rates are updated by admin, then new transactions use the updated rate; past transactions retain the rate applied at the time.
+- Given a payout request above the minimum threshold, then the payout is initiated and status is trackable.
+
+### Failure Cases & Edge Cases
+
+- Gateway timeout: transaction shown as Pending; auto-retry after 5 minutes; user notified.
+- Payout below minimum threshold: blocked with the threshold amount displayed.
+- Unverified payout account: payout blocked; user prompted to link and verify a payout method.
+- Concurrent debit requests: locking mechanism prevents overdraft; only one request processes at a time.
+
+
+---
+
+## 3.1.11 FR-11 — Admin Portal
+
+**Covers:** the platform administrator's tools for user management, KYC review, pricing configuration, audit logging, and operational reporting.
+
+### User Story
+
+> As a platform administrator, I want a comprehensive admin portal, so that I can manage users, review KYC submissions, configure pricing, monitor platform health, and maintain compliance.
+
+### Details
+
+#### User Management
 
----
+- Admin can:
+  - Search users
+  - View users
+  - Approve users
+  - Suspend users
+  - Ban users
+  - Reinstate users
+- A reason is required for every suspend or ban action.
+- Bans block login immediately.
+
+#### KYC Review
 
-## Details
+- A dedicated queue shows pending KYC submissions from collectors and companies.
+- Document previews are available.
+- Admin can approve or reject KYC submissions with a written reason.
 
-The platform integrates with digital payment services including:
+#### Pricing & Commission Configuration
 
-- bKash.
-- Nagad.
-- Rocket.
-- Bank transfer services.
+- Admin sets base price ranges per waste category and region.
+- Admin sets commission percentages per transaction type.
+- Changes are versioned with an effective date.
+- Past transactions retain the rate applied at the time.
+- Overlapping effective dates are blocked.
 
-Payment features:
+#### Subscription Management
 
-- Payment initiation.
-- Transaction verification.
-- Payment status updates.
-- Confirmation messages.
+- Admin can:
+  - Create subscription plans
+  - Edit subscription plans
+  - Price subscription plans
+  - Archive subscription plans
+- Archiving an in-use plan marks it unavailable for new signups without affecting existing subscribers.
 
----
+#### Fraud Detection Queue
 
-## Acceptance Criteria
+- Rule-based flags, such as weight variance and rapid account creation, surface suspicious activity.
+- Admin can clear or escalate flags.
+- All decisions are logged.
 
-- Users shall be able to select available payment methods.
+#### Audit Logs
 
-- Payment status shall update according to transaction progress.
+- Every sensitive admin action is recorded as an immutable, tamper-evident log entry.
+- Examples include:
+  - Ban
+  - Payout override
+  - Rate change
+  - KYC decision
+- Each log contains:
+  - Actor
+  - Action
+  - Timestamp
+  - Target
+- Logs can be filtered, searched, and exported for compliance.
 
-- Successful transactions shall generate confirmation messages.
+#### Operational Reports
 
----
+Platform-wide analytics include:
 
-## Failure Cases & Edge Cases
+- Collection volume by category and region
+- Revenue by stream:
+  - Commission
+  - Subscription
+- Environmental impact:
+  - CO2 savings
+- Reports can be exported.
 
-| Case | Expected Behavior |
-|------|------------------|
-| Payment gateway timeout | Transaction status becomes pending. |
-| Duplicate payment request | Duplicate transaction attempt is blocked. |
+### Acceptance Criteria
 
----
+- Given a flagged user, when admin suspends them with a reason, then they cannot log in and the action is recorded in the audit log.
+- Given a pending KYC submission, when admin approves, then the user gains their role's permissions.
+- Given a pricing update with a future effective date, when that date arrives, then new transactions use the updated rate.
+- Given a sensitive admin action, when performed, then an immutable audit log entry is created.
+- Given an admin attempts to delete an in-use subscription plan, then it is archived rather than deleted.
 
-# FR-7.5 Push and In-App Notifications
+### Failure Cases & Edge Cases
 
-## User Story
+- Admin attempts to act on a protected super-admin account: action is blocked.
+- Audit log write failure: the action it would have recorded is blocked rather than performed unlogged.
+- Overlapping effective dates for pricing: conflict is rejected at save time with a clear error.
+- Admin bans a user with an active ongoing order: the order is flagged and placed on hold pending resolution.
 
-> "As a user, I want to receive real-time notifications, so that I get updates immediately."
 
 ---
-
-## Details
 
-The notification system provides:
+## 3.1.12 FR-12 — Account Security
 
-- Push notifications.
-- In-app notifications.
-- Notification history.
+**Covers:** account suspension enforcement, NID/email blacklisting, password reset, and session security for all user roles.
 
-Users receive updates for:
+### User Story
 
-- Pickup status.
-- Payment status.
-- Order updates.
-- Verification results.
-- Platform announcements.
+> As a household or collector user I want the platform to enforce strict access controls so that suspended or banned identities cannot re-register, and all users can securely reset their passwords and manage their sessions.
 
----
-
-## Acceptance Criteria
-
-- Notifications shall be delivered in real time.
-
-- Notifications shall remain available in notification history.
+### Details
 
-- Users shall be able to customize notification preferences.
+#### Suspension Enforcement
 
----
-
-# FR-7.6 Environmental Impact Reports
+- When an account is suspended or banned, the associated NID number and email address are blacklisted.
+- Any future registration attempt using a blacklisted NID or email is permanently blocked regardless of the phone number used.
 
-## User Story
+#### Password Reset
 
-> "As a user, I want environmental impact reports, so that I understand my sustainability contribution."
+- A user can request a password reset via their registered email.
+- A secure, time-limited reset link valid for 15 minutes is sent.
+- Using the link invalidates all active sessions for that account.
+- The new password must:
+  - Differ from the previous password.
+  - Meet the strength policy.
 
----
+#### Session Management
 
-## Details
+- Sessions expire after 30 minutes of inactivity.
+- The **Remember me** session has a maximum lifetime of 30 days.
+- Admins can force-expire all sessions for any account.
 
-The platform calculates environmental impact using waste transaction data.
+#### Role-Based Access Control (RBAC)
 
-Reports include:
+Each user role has a defined set of permissions:
 
-- Carbon reduction estimation.
-- Waste diversion statistics.
-- Recycling contribution metrics.
+- Household
+- Local Collector
+- Global Collector
+- Company
+- Admin
 
-Users can download generated reports.
+- Access to any protected endpoint checks role and ownership.
+- Unauthorized access returns a `403 Forbidden` response and is logged.
 
----
+#### Account Reinstatement
 
-## Acceptance Criteria
+- A suspended account can be reinstated by an admin.
+- On reinstatement:
+  - NID is removed from the blacklist.
+  - Email is removed from the blacklist.
+  - User can log in again.
 
-- Carbon reduction values shall be calculated automatically.
+#### KYC Blocking
 
-- Waste diversion metrics shall be displayed.
+- If a collector or company's KYC is rejected and they do not resubmit within 30 days, the account is automatically deactivated.
 
-- Reports shall support downloading.
+### Acceptance Criteria
 
----
+- Given a banned account's NID is used in a new registration, then registration is permanently blocked.
+- Given a valid password reset link is clicked within 15 minutes, then all active sessions are invalidated and the user sets a new password.
+- Given an expired reset link is opened, then the user is prompted to request a new one.
+- Given a household user attempts to access a collector-only endpoint, then access is denied (`403`) and the attempt is logged.
+- Given an admin reinstates a suspended account, then the NID and email are removed from the blacklist and login is restored.
 
-## Failure Cases & Edge Cases
+### Failure Cases & Edge Cases
 
-| Case | Expected Behavior |
-|------|------------------|
-| Missing waste data | Report generation shall be prevented. |
-| Empty dataset | Display "No data available" message. |
+- Reset link used after expiry: blocked; user must request a new link.
+- Reset link used twice: second use is blocked; link is single-use.
+- User changes email after requesting a reset: the reset link sent to the old email is invalidated.
+- Collector KYC not resubmitted in 30 days: account is auto-deactivated and the user is notified by email.
+- Admin force-expires sessions for an account with an active session: the next API call from that session returns a `401 Unauthorized` response and the user is redirected to login.
 
 # 3.2 Non Functional Requirements
 
