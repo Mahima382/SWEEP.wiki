@@ -16,7 +16,7 @@ Lamia Tabassum Disha
  
 | Name | What did you work on the previous days | What will you do next | Any blockers |
 |------|----------------------------------------|-----------------------|--------------|
-| Zakia Sultana Mahima | Worked on payment features frontend | Completing the payment backend test writing | None |
+| Zakia Sultana Mahima | Worked on payment features frontend | Completing the payment backend test writing | TDD |
 | Lamia Tabassum Disha | Worked on implementing code for frontend of login feature | Completing registration forms further part with test code generation | None |
 | Safiur Khan Siam | Worked on frontend implementation of company dashboard | Writing test case before backend code of company dashboard feature | None |
 | Abid Hasan Plabon | Worked on household wallet features design | Completing household wallets backend test writing | None |
