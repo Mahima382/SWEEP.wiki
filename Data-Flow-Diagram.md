@@ -15,4 +15,8 @@
 <img width="519" height="512" alt="fr 8" src="https://github.com/user-attachments/assets/21426800-3178-4466-a823-2cad9f64dda0" />
 <img width="764" height="545" alt="fr 9" src="https://github.com/user-attachments/assets/290a1eb9-af2a-44b8-86e8-1c7fed83156c" />
 <img width="778" height="541" alt="fr 10" src="https://github.com/user-attachments/assets/16cee958-0d6f-4032-a936-5ea4cddc6dbc" />
+<img width="766" height="985" alt="fr 11" src="https://github.com/user-attachments/assets/1ece6370-39c0-4649-90ec-5280ba77d1c7" />
+<img width="769" height="979" alt="fr 12" src="https://github.com/user-attachments/assets/f362f3cf-8036-4f76-bd3f-9754cec82edd" />
+
+
 
