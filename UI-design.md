@@ -1,5 +1,6 @@
 # Notification (FR-9)
 ![Notification Page 1](images/Notification1.png)
+![Notification Page 2](images/Notification2.png)
 
 # Admin Portal (FR-11)
 
