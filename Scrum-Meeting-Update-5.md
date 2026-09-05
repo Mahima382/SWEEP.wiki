@@ -1,7 +1,7 @@
 # Scrum Meeting Update 5
 
 ## Date/Location/Time
-**01-09-2026, Online, 11:10 PM – 11:35 PM**
+**02-09-2026, Online, 11:10 PM – 11:35 PM**
 
 ## Editor
 **Zakia Sultana Mahima**
