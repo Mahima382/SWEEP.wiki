@@ -1,8 +1,6 @@
 <h3>---Prepared by Zakia Sultana Mahima </h3> 
 ## 1. Introduction
 
-Source code documentation is a fundamental practice in modern software engineering. It improves code readability, simplifies maintenance, supports team collaboration, and helps new developers understand the system more efficiently. Well-documented source code also reduces development time by providing clear explanations of functions, classes, modules, and APIs.
-
 For the **SWEEP** project, which is developed using **JavaScript**, **React**, **Node.js**, and **Express**, **JSDoc** has been selected as the primary source code documentation tool. JSDoc automatically generates a professional HTML documentation website by extracting specially formatted comments directly from the project's JavaScript source code.
 
 ---
