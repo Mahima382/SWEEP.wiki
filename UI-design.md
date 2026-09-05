@@ -1,7 +1,7 @@
-#login (FR-01)
+# login (FR-01)
 <img width="1017" height="919" alt="login" src="https://github.com/user-attachments/assets/45565d75-5743-4427-b630-9388cf279c55" />
 
-#Registration (FR-02)
+# Registration (FR-02)
 <img width="1451" height="990" alt="Screenshot 2026-09-04 003549" src="https://github.com/user-attachments/assets/be332204-a83f-44cc-9487-ebf08a4dca93" />
 <img width="921" height="988" alt="Screenshot 2026-09-04 003634" src="https://github.com/user-attachments/assets/c0cfc877-6775-4fbe-9192-6826d500968c" />
 
