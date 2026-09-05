@@ -62,13 +62,13 @@ function useWasteListings() {
 
 ### 1.4 Express Route & Controller Names
 
-Route handler functions use **lowerCamelCase**. Route and controller files use **kebab-case** with a role suffix.
+Route handler functions use **lowerCamelCase**. Route and controller files use **CamelCase** with a role suffix.
 
 ```js
 // ✗ bad
 router.get('/listings', GetListings);
 
-// ✓ good  —  file: waste-listing.routes.js
+// ✓ good  —  file: wasteListing.routes.js
 const router = express.Router();
 router.get('/listings',  getAllListings);
 router.post('/listings', createListing);
