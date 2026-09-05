@@ -21,8 +21,6 @@ function fetchWasteListing() { }
 const activeCollector = {};
 ```
 
-> eslint: `id-length`, `camelcase`
-
 ---
 
 ### 1.2 React Component Names
@@ -573,19 +571,19 @@ Consistent naming makes the codebase easy to navigate across both the React and 
 
 | Type | Convention | Example |
 | ---- | ---------- | ------- |
-| Components | PascalCase | `WasteListing.jsx` |
-| Hooks | camelCase | `useWasteListings.js` |
-| Services / Utils | kebab-case | `waste-api.js` |
-| Test files | Mirror + `.test` | `WasteListing.test.jsx` |
+| Components | PascalCase | `RegisterFlow.jsx` |
+| Hooks | camelCase | `useAuth.js` |
+| Services / Utils | camelCase | `authService.js` |
+| Test files | Mirror + `.test` | `RegisterFlow.test.jsx` |
 
 ### Express (Backend)
 
 | Type | Convention | Example |
 | ---- | ---------- | ------- |
-| Routes | kebab-case + `.routes.js` | `waste-listing.routes.js` |
-| Controllers | kebab-case + `.controller.js` | `waste-listing.controller.js` |
-| Services | kebab-case + `.service.js` | `waste-listing.service.js` |
-| Middleware | kebab-case + `.middleware.js` | `auth.middleware.js` |
+| Routes | kebab-case + `.routes.js` | `auth.routes.js` |
+| Controllers | camelCase + `Controller` suffix  | `authController.js` |
+| Services | camelCase + `Services` suffix | `authServices.js` |
+| Middleware | camelCase, no suffix | `auth.js` |
 
 ### Project Structure
 
